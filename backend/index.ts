@@ -1,8 +1,10 @@
 import express from 'express';
 import mongoose from 'mongoose';
+import cors from 'cors';
 import router from './routes';
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 // Mount routes at root to match spec (/auth, /tasks)
@@ -23,4 +25,3 @@ async function start() {
 }
 
 start();
-
